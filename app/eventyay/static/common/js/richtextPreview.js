@@ -72,7 +72,7 @@ function initRichTextPreviewTabs() {
 function initEmailPreviewTabs() {
   document.querySelectorAll('[data-email-preview-tab]').forEach((tab) => {
     const wrapper = tab.closest('[data-email-preview-wrapper]')
-    if (!wrapper) return
+    if (!wrapper || wrapper.classList.contains('mail-editor-tabs')) return
 
     const previewUrl = wrapper.getAttribute('data-email-preview-url')
     const blocks = wrapper.querySelectorAll('.mail-preview')
